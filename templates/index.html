@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Document Generator</title>
+</head>
+<body>
+
+<h1>Generate Document</h1>
+<p>Signed in as {{ session["username"] }}. <a href="/logout">Log out</a></p>
+
+<nav>
+    <a href="/add/customer">Add customer</a>
+    <a href="/add/project">Add project</a>
+    <a href="/add/sample">Add sample</a>
+    <a href="/add/pump">Add pump</a>
+</nav>
+
+<br>
+
+<form action="/generate" method="post">
+    <label>Sample:</label>
+    <select name="sample_id">
+        <option value="">Select sample</option>
+        {% for sample in samples %}
+            <option value="{{ sample[0] }}">{{ sample[1] }}</option>
+        {% endfor %}
+    </select><br><br>
+
+    <h2>Pre flow rates</h2>
+
+    <label>Calibrated by:</label>
+    <select name="calibrated_by_id">
+        <option value="">Select employee</option>
+        {% for employee in employees %}
+            <option value="{{ employee[0] }}">{{ employee[1] }}</option>
+        {% endfor %}
+    </select><br>
+
+    <label>Date:</label>
+    <input type="date" name="flow_rate_date"><br>
+
+    <label>Time:</label>
+    <input type="time" name="flow_rate_time"><br>
+
+    <label>Customer:</label>
+    <select name="client_id">
+        <option value="">Select customer</option>
+        {% for client in clients %}
+            <option value="{{ client[0] }}">{{ client[1] }}</option>
+        {% endfor %}
+    </select><br>
+
+    <label>Project Number:</label>
+    <select name="project_id">
+        <option value="">Select project</option>
+        {% for project in projects %}
+            <option value="{{ project[0] }}">{{ project[1] }}</option>
+        {% endfor %}
+    </select><br>
+
+    <label>Pump:</label>
+    <select name="pump_id">
+        <option value="">Select pump</option>
+        {% for pump in pumps %}
+            <option value="{{ pump[0] }}">{{ pump[1] }}</option>
+        {% endfor %}
+    </select><br>
+
+    <label>Flow Rate 1:</label>
+    <input type="number" step="any" name="flow_rate_1"><br>
+
+    <label>Flow Rate 2:</label>
+    <input type="number" step="any" name="flow_rate_2"><br>
+
+    <label>Flow Rate 3:</label>
+    <input type="number" step="any" name="flow_rate_3"><br><br>
+
+    <button type="submit">Generate</button>
+</form>
+
+</body>
+</html>

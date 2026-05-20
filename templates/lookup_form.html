@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Add {{ title }}</title>
+</head>
+<body>
+
+<h1>Add {{ title }}</h1>
+<p><a href="/">Back to Generator</a> | <a href="/logout">Log out</a></p>
+
+{% if error %}
+    <p>{{ error }}</p>
+{% endif %}
+
+<form method="post">
+    <label>{{ title }}:</label>
+    <input type="text" name="value" required>
+    <button type="submit">Add {{ title }}</button>
+</form>
+
+<h2>Existing {{ title }}s</h2>
+<ul>
+    {% for item in items %}
+        <li>{{ item[1] }}</li>
+    {% endfor %}
+</ul>
+
+</body>
+</html>

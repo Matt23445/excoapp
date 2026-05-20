@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sample Manager</title>
+</head>
+<body>
+
+<h1>Log Filter</h1>
+
+<form method="post">
+    Filter ID 
+    <input type="text" name="sample_name">
+    <button type="submit">Add Filter</button>
+</form>
+
+<h2>Existing Filters</h2>
+<ul>
+    {% for sample in samples %}
+        <li>{{ sample[1] }}</li>
+    {% endfor %}
+</ul>
+
+<br>
+<a href="/">Back to Generator</a>
+
+</body>
+</html>
